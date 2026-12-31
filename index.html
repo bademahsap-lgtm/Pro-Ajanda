@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092b59">
+<title>PRO AJANDA</title>
+<style>
+:root{--navy:#092b59;--blue:#1768c5;--bg:#eef3fb;--ink:#17243a;--muted:#64748b;--line:#e1e8f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#061d40,var(--navy));color:white;padding:20px 18px 24px;border-radius:0 0 24px 24px}
+.brand{font-size:24px;font-weight:850;letter-spacing:.3px}.brand span{color:#69b8ff}.sub{opacity:.85;font-size:13px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.welcome{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:4px 2px 16px}.welcome strong{font-size:18px}.date{background:#dceaff;color:#124b91;border-radius:13px;padding:10px;font-weight:700;text-align:center}
+.section{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 4px 16px #18365b0b}
+.section h2{font-size:17px;margin:0 0 12px;color:var(--navy)}
+.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+.task input{width:19px;height:19px;accent-color:var(--blue)}.task-info{flex:1;min-width:0}.task-info b{display:block}.task-info small{color:var(--muted)}.done b{text-decoration:line-through;color:#8994a5}
+.tag{font-size:11px;background:#e5f0ff;color:#1458a2;border-radius:20px;padding:5px 8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{border:1px solid var(--line);background:white;border-radius:16px;padding:14px 10px;text-align:left;font-weight:700;color:var(--navy);min-height:76px}.tile span{display:block;font-size:22px;margin-bottom:4px}
+button{font:inherit;cursor:pointer}.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:700}.addrow{display:flex;gap:8px}.addrow input{min-width:0;flex:1;border:1px solid #ccd7e5;border-radius:10px;padding:11px;font:inherit}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:flex;justify-content:space-around;padding:9px 4px max(9px,env(safe-area-inset-bottom));color:white}nav button{border:0;background:transparent;color:#dce8f8;font-size:11px;padding:5px}nav button.active{color:white;font-weight:800}nav span{display:block;font-size:20px}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="brand">▣ PRO <span>AJANDA</span></div><div class="sub">İş ve işletme yönetim sistemi · Başlangıç sürümü</div></header>
+<main>
+  <div class="welcome"><div><strong>Merhaba!</strong><div style="color:#64748b">Bugünkü işlerini düzenle.</div></div><div class="date" id="today"></div></div>
+  <section class="section" id="tasksSection">
+    <h2>✓ Görevlerim</h2>
+    <div class="addrow"><input id="taskInput" placeholder="Yeni görev yaz..." maxlength="100"><button class="primary" id="addTask">Ekle</button></div>
+    <div id="taskList"></div>
+    <div class="notice">Görevler bu cihazın tarayıcısında saklanır.</div>
+  </section>
+  <section class="section"><h2>Hızlı erişim</h2><div class="grid">
+    <button class="tile" data-page="Projeler"><span>📁</span>Projeler</button>
+    <button class="tile" data-page="Personel"><span>👥</span>Personel</button>
+    <button class="tile" data-page="Gelir - Gider"><span>📊</span>Gelir - Gider</button>
+    <button class="tile" data-page="Raporlar"><span>📈</span>Raporlar</button>
+    <button class="tile" data-page="Saha Takibi"><span>📍</span>Saha Takibi</button>
+    <button class="tile" data-page="PDF Arşiv"><span>📄</span>PDF Arşiv</button>
+  </div></section>
+  <section class="section" id="pagePanel"><h2 id="pageTitle">Ana Sayfa</h2><p id="pageText">PRO AJANDA başlangıç sürümü hazır. Görev ekleyebilir ve tamamlandı olarak işaretleyebilirsin. Diğer modüller sonraki geliştirme adımlarında eklenecek.</p></section>
+</main>
+<nav><button class="active" data-page="Ana Sayfa"><span>⌂</span>Ana Sayfa</button><button data-page="Görevler"><span>☑</span>Görevler</button><button data-page="Raporlar"><span>▥</span>Raporlar</button><button data-page="Bildirimler"><span>♧</span>Bildirimler</button><button data-page="Diğer"><span>☰</span>Diğer</button></nav>
+<script>
+const $=s=>document.querySelector(s);
+const today=new Date();$('#today').textContent=today.toLocaleDateString('tr-TR',{day:'2-digit',month:'short',weekday:'short'});
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem('proAjandaTasks')||'[]')}catch{}
+function save(){localStorage.setItem('proAjandaTasks',JSON.stringify(tasks));render()}
+function render(){const list=$('#taskList');list.innerHTML='';if(!tasks.length){list.innerHTML='<p class="notice">Henüz görev yok. İlk görevini ekleyebilirsin.</p>';return}
+tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.setAttribute('aria-label','Görevi tamamla');cb.onchange=()=>{tasks[i].done=cb.checked;save()};const info=document.createElement('div');info.className='task-info';const b=document.createElement('b');b.textContent=t.text;const sm=document.createElement('small');sm.textContent=t.done?'Tamamlandı':'Devam ediyor';info.append(b,sm);const del=document.createElement('button');del.textContent='Sil';del.className='tag';del.onclick=()=>{tasks.splice(i,1);save()};row.append(cb,info,del);list.append(row)})}
+function add(){const v=$('#taskInput').value.trim();if(!v)return;tasks.unshift({text:v,done:false});$('#taskInput').value='';save()}
+$('#addTask').onclick=add;$('#taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
+function page(name){$('#pageTitle').textContent=name;$('#pageText').textContent=name==='Ana Sayfa'?'PRO AJANDA başlangıç sürümü hazır. Görev ekleyebilir ve tamamlandı olarak işaretleyebilirsin. Diğer modüller sonraki geliştirme adımlarında eklenecek.':name+' modülü sonraki geliştirme aşamasında etkinleştirilecek.';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='Görevler')$('#tasksSection').scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+render();
+</script>
+</body></html>

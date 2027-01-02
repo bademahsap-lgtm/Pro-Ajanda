@@ -1,42 +1,429 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#082b59"><link rel="manifest" href="manifest.json"><title>PRO AJANDA</title>
-<style>
-:root{--n:#082b59;--b:#1769c2;--bg:#f2f6fc;--ink:#15243a;--mut:#66758b;--line:#e0e8f3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}.top{background:linear-gradient(135deg,#061d40,#0c3d79);color:#fff;padding:18px;border-radius:0 0 23px 23px;position:sticky;top:0;z-index:2}.brand{font-size:24px;font-weight:850}.brand span{color:#62b9ff}.sub{font-size:12px;opacity:.8}.wrap{max-width:800px;margin:auto;padding:14px 13px 90px}.hello,.between,.item,.head{display:flex;align-items:center;justify-content:space-between;gap:9px}.hello{margin:4px 2px 14px}.hello strong{font-size:19px}.date{background:#dceaff;color:#104b91;border-radius:12px;padding:9px;font-weight:750;font-size:12px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;margin:11px 0;box-shadow:0 5px 18px #0c2b5010}.card h2{font-size:17px;color:var(--n);margin:0 0 12px}.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f3f7ff;border-radius:12px;padding:10px}.stat b{display:block;color:var(--n);font-size:18px}.stat small,.muted{color:var(--mut);font-size:11px}.grid{grid-template-columns:repeat(2,1fr)}.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--n);font-weight:750;min-height:70px}.tile i{display:block;font-style:normal;font-size:22px}.tile small{display:block;color:var(--mut);font-weight:400}.btn{border:0;border-radius:10px;background:var(--b);color:#fff;padding:10px 13px;font-weight:700}.btn.light{background:#e7f0ff;color:#124c8d}.btn.del{background:#ffeaec;color:#a52d38;padding:7px 9px;font-size:12px}.field{width:100%;border:1px solid #cbd7e6;border-radius:10px;padding:11px;background:#fff;font:inherit}.form{display:grid;grid-template-columns:1fr 1fr;gap:9px}.full{grid-column:1/-1}label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}.item{justify-content:flex-start;border-top:1px solid var(--line);padding:10px 0}.item:first-of-type{border-top:0}.grow{flex:1;min-width:0}.item b{display:block}.item input{accent-color:var(--b);width:18px;height:18px}.done b{text-decoration:line-through;color:#8994a5}.tag{font-size:11px;background:#e6f1ff;color:#15559a;padding:4px 8px;border-radius:20px}.empty{color:var(--mut);font-size:13px;padding:12px 0}.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--n);display:flex;padding:7px 2px max(7px,env(safe-area-inset-bottom));z-index:3}.tabs button{flex:1;border:0;background:none;color:#d6e4f7;font-size:10px;padding:6px 2px}.tabs b{display:block;font-size:20px}.tabs .active{background:#145db0;color:#fff;border-radius:11px}.hidden{display:none!important}.positive{color:#16834b}.negative{color:#c63d48}.notice{background:#fff8e8;border:1px solid #f4dfad;color:#77551a;padding:10px;border-radius:11px;font-size:12px;margin-top:12px}.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px}.cal span{padding:7px 0;font-size:12px;border-radius:8px}.cal .dow{font-weight:800;color:#14549b}.cal .sel{background:var(--b);color:#fff}@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
-</style></head><body>
-<header class="top"><div class="brand">▣ PRO <span>AJANDA</span></div><div class="sub">İş ve işletme yönetim sistemi</div></header>
-<main class="wrap">
-<section id="homePage"><div class="hello"><div><strong>Merhaba!</strong><div class="muted">İşlerini tek yerden yönet.</div></div><div class="date" id="today"></div></div>
-<div class="card"><h2>Genel Bakış</h2><div class="stats"><div class="stat"><b id="hTasks">0</b><small>Açık görev</small></div><div class="stat"><b id="hProjects">0</b><small>Proje</small></div><div class="stat"><b id="hBalance">₺0</b><small>Bakiye</small></div></div></div>
-<div class="card"><div class="between"><h2>Görevlerim</h2><button class="btn light" onclick="page('tasks')">Tümünü gör</button></div><div id="homeTasks"></div></div>
-<div class="card"><h2>Modüller</h2><div class="grid">
-<button class="tile" onclick="page('projects')"><i>📁</i>Projeler<small>Proje takibi</small></button><button class="tile" onclick="page('staff')"><i>👥</i>Personel<small>Ekip kayıtları</small></button><button class="tile" onclick="page('finance')"><i>💹</i>Gelir - Gider<small>Finans takibi</small></button><button class="tile" onclick="page('calendar')"><i>🗓️</i>Takvim<small>Aylık görünüm</small></button><button class="tile" onclick="page('reports')"><i>📊</i>Raporlar<small>Özet ve analiz</small></button><button class="tile" onclick="page('backup')"><i>💾</i>Yedekleme<small>İndir / geri yükle</small></button>
-</div></div></section>
-<section id="tasksPage" class="hidden"><div class="card"><h2>Görev Yönetimi</h2><div class="form"><div class="full"><label>Görev adı</label><input id="taskName" class="field" placeholder="Yeni görev"></div><div><label>Son tarih</label><input id="taskDate" type="date" class="field"></div><div><label>Öncelik</label><select id="taskPriority" class="field"><option>Normal</option><option>Yüksek</option><option>Düşük</option></select></div><div class="full"><button class="btn" onclick="addTask()">+ Görev ekle</button></div></div><div id="taskList"></div></div></section>
-<section id="projectsPage" class="hidden"><div class="card"><h2>Projeler</h2><div class="form"><div class="full"><label>Proje adı</label><input id="projectName" class="field" placeholder="Proje adı"></div><div><label>Başlangıç</label><input id="projectDate" type="date" class="field"></div><div><label>Durum</label><select id="projectStatus" class="field"><option>Planlandı</option><option>Devam ediyor</option><option>Tamamlandı</option></select></div><div class="full"><button class="btn" onclick="addProject()">+ Proje ekle</button></div></div><div id="projectList"></div></div></section>
-<section id="staffPage" class="hidden"><div class="card"><h2>Personel</h2><div class="form"><div><label>Ad soyad</label><input id="staffName" class="field" placeholder="Ad soyad"></div><div><label>Görev / Ünvan</label><input id="staffRole" class="field" placeholder="Görevi"></div><div class="full"><button class="btn" onclick="addStaff()">+ Personel ekle</button></div></div><div id="staffList"></div></div></section>
-<section id="financePage" class="hidden"><div class="card"><h2>Gelir - Gider</h2><div class="stats"><div class="stat"><b id="income">₺0</b><small>Gelir</small></div><div class="stat"><b id="expense">₺0</b><small>Gider</small></div><div class="stat"><b id="net">₺0</b><small>Bakiye</small></div></div><div class="form" style="margin-top:13px"><div><label>Tür</label><select id="moneyType" class="field"><option value="income">Gelir</option><option value="expense">Gider</option></select></div><div><label>Tutar (₺)</label><input id="moneyAmount" type="number" min="0" step=".01" class="field"></div><div class="full"><label>Açıklama</label><input id="moneyNote" class="field" placeholder="Açıklama"></div><div class="full"><button class="btn" onclick="addMoney()">+ Kayıt ekle</button></div></div><div id="moneyList"></div></div></section>
-<section id="calendarPage" class="hidden"><div class="card"><h2>Takvim</h2><div class="between"><button class="btn light" onclick="month(-1)">‹</button><b id="monthTitle"></b><button class="btn light" onclick="month(1)">›</button></div><div class="cal" id="calGrid" style="margin-top:12px"></div><p class="notice">Görev tarihlerini Görevler bölümünden kaydedebilirsin.</p></div></section>
-<section id="reportsPage" class="hidden"><div class="card"><h2>Rapor Özeti</h2><div class="stats"><div class="stat"><b id="rDone">0</b><small>Tamamlanan</small></div><div class="stat"><b id="rOpen">0</b><small>Açık görev</small></div><div class="stat"><b id="rProj">0</b><small>Proje</small></div></div><div class="item"><div class="grow">Toplam gelir</div><b class="positive" id="rIncome">₺0</b></div><div class="item"><div class="grow">Toplam gider</div><b class="negative" id="rExpense">₺0</b></div><div class="item"><div class="grow">Net bakiye</div><b id="rNet">₺0</b></div></div></section>
-<section id="backupPage" class="hidden"><div class="card"><h2>Yedekleme</h2><p class="muted">Kayıtlarını JSON dosyası olarak indir veya yedekten geri yükle.</p><button class="btn" onclick="backup()">Yedeği indir</button><hr style="border:0;border-top:1px solid #e0e8f3;margin:16px 0"><label>Yedek dosyası</label><input id="backupFile" type="file" accept=".json" class="field"><button class="btn light" style="margin-top:9px" onclick="restore()">Geri yükle</button><div class="notice">Veriler bu cihazdaki tarayıcıda saklanır. Tarayıcı verilerini silmeden önce yedek al. Bulut eşitleme ve kullanıcı hesabı henüz yoktur.</div></div></section>
-</main><nav class="tabs"><button class="active" data-p="home"><b>⌂</b>Ana Sayfa</button><button data-p="tasks"><b>☑</b>Görevler</button><button data-p="calendar"><b>▦</b>Takvim</button><button data-p="reports"><b>▥</b>Raporlar</button><button data-p="backup"><b>☰</b>Diğer</button></nav>
-<script>
-const $=id=>document.getElementById(id),K='proAjandaDataV1';let d={tasks:[],projects:[],staff:[],money:[]},cal=new Date();try{d={...d,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){}
-function save(){localStorage.setItem(K,JSON.stringify(d));render()}
-function page(p){['home','tasks','projects','staff','finance','calendar','reports','backup'].forEach(x=>$(x+'Page').classList.toggle('hidden',x!==p));document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('active',x.dataset.p===p));if(p==='calendar')drawCal();scrollTo(0,0)}
-document.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>page(x.dataset.p));
-function fmt(n){return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n||0)}
-function addTask(){let n=$('taskName').value.trim();if(!n)return alert('Görev adını yaz.');d.tasks.unshift({id:Date.now(),name:n,date:$('taskDate').value,priority:$('taskPriority').value,done:false});$('taskName').value='';save()}
-function addProject(){let n=$('projectName').value.trim();if(!n)return alert('Proje adını yaz.');d.projects.unshift({id:Date.now(),name:n,date:$('projectDate').value,status:$('projectStatus').value});$('projectName').value='';save()}
-function addStaff(){let n=$('staffName').value.trim();if(!n)return alert('Personel adını yaz.');d.staff.unshift({id:Date.now(),name:n,role:$('staffRole').value});$('staffName').value='';$('staffRole').value='';save()}
-function addMoney(){let a=Number($('moneyAmount').value);if(a<=0)return alert('Geçerli tutar gir.');d.money.unshift({id:Date.now(),type:$('moneyType').value,amount:a,note:$('moneyNote').value,date:new Date().toLocaleDateString('en-CA')});$('moneyAmount').value='';$('moneyNote').value='';save()}
-function del(k,id){if(confirm('Bu kayıt silinsin mi?')){d[k]=d[k].filter(x=>x.id!==id);save()}}
-function taskToggle(id){let t=d.tasks.find(x=>x.id===id);t.done=!t.done;save()}
-function rowList(target,arr,kind,content){let el=$(target);el.innerHTML='';if(!arr.length){el.innerHTML='<div class="empty">Henüz kayıt yok.</div>';return}arr.forEach(x=>{let r=document.createElement('div');r.className='item';content(x,r);let b=document.createElement('button');b.className='btn del';b.textContent='Sil';b.onclick=()=>del(kind,x.id);r.append(b);el.append(r)})}
-function render(){rowList('taskList',d.tasks,'tasks',(x,r)=>{let c=document.createElement('input');c.type='checkbox';c.checked=x.done;c.onchange=()=>taskToggle(x.id);let q=document.createElement('div');q.className='grow';let b=document.createElement('b');b.textContent=x.name;let s=document.createElement('div');s.className='muted';s.textContent=(x.date||'Tarih yok')+' · '+x.priority;if(x.done)b.style.textDecoration='line-through';q.append(b,s);r.append(c,q)});rowList('projectList',d.projects,'projects',(x,r)=>{let q=document.createElement('div');q.className='grow';q.innerHTML='';let b=document.createElement('b');b.textContent=x.name;let s=document.createElement('div');s.className='muted';s.textContent=(x.date||'Tarih yok')+' · '+x.status;q.append(b,s);r.append(q)});rowList('staffList',d.staff,'staff',(x,r)=>{let q=document.createElement('div');q.className='grow';let b=document.createElement('b');b.textContent=x.name;let s=document.createElement('div');s.className='muted';s.textContent=x.role||'Görev belirtilmedi';q.append(b,s);r.append(q)});rowList('moneyList',d.money,'money',(x,r)=>{let q=document.createElement('div');q.className='grow';let b=document.createElement('b');b.textContent=x.note|| (x.type==='income'?'Gelir':'Gider');let s=document.createElement('div');s.className='muted';s.textContent=x.date;q.append(b,s);let a=document.createElement('b');a.className=x.type==='income'?'positive':'negative';a.textContent=(x.type==='income'?'+':'−')+fmt(x.amount);r.append(q,a)});
-let inc=d.money.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),exp=d.money.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0),open=d.tasks.filter(x=>!x.done).length,done=d.tasks.length-open;[['hTasks',open],['hProjects',d.projects.length],['hBalance',fmt(inc-exp)],['income',fmt(inc)],['expense',fmt(exp)],['net',fmt(inc-exp)],['rDone',done],['rOpen',open],['rProj',d.projects.length],['rIncome',fmt(inc)],['rExpense',fmt(exp)],['rNet',fmt(inc-exp)]].forEach(([id,v])=>$(id).textContent=v);
-let h=$('homeTasks');h.innerHTML='';d.tasks.filter(x=>!x.done).slice(0,4).forEach(x=>{let r=document.createElement('div');r.className='item';let q=document.createElement('div');q.className='grow';let b=document.createElement('b');b.textContent=x.name;let s=document.createElement('div');s.className='muted';s.textContent=x.date||'Tarih belirtilmedi';q.append(b,s);let t=document.createElement('span');t.className='tag';t.textContent=x.priority;r.append(q,t);h.append(r)});if(!h.children.length)h.innerHTML='<div class="empty">Açık görev bulunmuyor.</div>'}
-function drawCal(){let y=cal.getFullYear(),m=cal.getMonth();$('monthTitle').textContent=new Intl.DateTimeFormat('tr-TR',{month:'long',year:'numeric'}).format(cal);let g=$('calGrid');g.innerHTML='';['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(t=>{let s=document.createElement('span');s.className='dow';s.textContent=t;g.append(s)});let off=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();for(let i=0;i<off;i++)g.append(document.createElement('span'));for(let i=1;i<=days;i++){let s=document.createElement('span');s.textContent=i;if(i===new Date().getDate()&&m===new Date().getMonth()&&y===new Date().getFullYear())s.className='sel';g.append(s)}}
-function month(n){cal.setMonth(cal.getMonth()+n);drawCal()}
-function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.href=u;a.download='PRO_AJANDA_Yedek.json';a.click();URL.revokeObjectURL(u)}
-function restore(){let f=$('backupFile').files[0];if(!f)return alert('Önce yedek dosyasını seç.');let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.projects||!x.staff||!x.money)throw 0;if(confirm('Mevcut kayıtlar yedekle değiştirilsin mi?')){d=x;save();alert('Yedek geri yüklendi.')}}catch(e){alert('Geçerli PRO AJANDA yedeği seç.')}};r.readAsText(f)}
-$('today').textContent=new Date().toLocaleDateString('tr-TR',{day:'2-digit',month:'short',weekday:'short'});render();drawCal();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Günlük Panel</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #14181f;
+      --muted: #5c6675;
+      --border: #d9dfe8;
+      --accent: #1d4ed8;
+      --soft: #eef2ff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141c;
+      --card: #18202c;
+      --text: #f1f5f9;
+      --muted: #9aa7b8;
+      --border: #2a3546;
+      --accent: #60a5fa;
+      --soft: #1e293b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 { margin: 0; font-size: 1.2rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] { background: var(--accent); color: #fff; }
+    .panel[hidden] { display: none; }
+    .stack { display: grid; gap: 12px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .toolbar h2, .month-title, .note-title { margin: 0; font-size: 1.05rem; }
+    .month-title { text-transform: capitalize; }
+    .card-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .card-value { font-size: 1rem; font-weight: 600; line-height: 1.45; }
+
+    button {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .nav { display: flex; gap: 6px; }
+    .weekdays, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .weekday { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 4px 0; font-weight: 600; }
+
+    .day {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px;
+    }
+
+    .day.muted { opacity: 0.45; }
+    .day.today { border-color: var(--accent); font-weight: 700; }
+    .day.selected { background: var(--soft); border-color: var(--accent); }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+    .actions { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+    .status { font-size: 0.85rem; color: var(--muted); }
+    .status.right { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Günlük Panel</h1>
+        <p id="greetingText">Hoş geldiniz</p>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Uygulama sekmeleri">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Özet</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="calendar">Takvim</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="settings">Ayarlar</button>
+    </nav>
+
+    <section id="panel-overview" class="panel stack" role="tabpanel">
+      <div class="card">
+        <div class="toolbar">
+          <h2>Günlük Özet</h2>
+          <button id="refreshBtn" type="button" class="primary">Yenile</button>
+        </div>
+        <div class="stack">
+          <article class="card">
+            <div class="card-title">Hava Durumu</div>
+            <div id="weatherBox" class="card-value">Yükleniyor...</div>
+          </article>
+          <article class="card">
+            <div class="card-title">Günlük Kurlar (TRY)</div>
+            <div id="fxBox" class="card-value">Yükleniyor...</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-calendar" class="panel stack" role="tabpanel" hidden>
+      <section class="card" aria-label="Takvim">
+        <div class="header">
+          <h2 id="monthTitle" class="month-title">Takvim</h2>
+          <div class="nav">
+            <button id="prevBtn" type="button" aria-label="Önceki ay">&lt;</button>
+            <button id="todayBtn" type="button">Bugün</button>
+            <button id="nextBtn" type="button" aria-label="Sonraki ay">&gt;</button>
+          </div>
+        </div>
+        <div class="weekdays">
+          <div class="weekday">Pzt</div><div class="weekday">Sal</div><div class="weekday">Çar</div>
+          <div class="weekday">Per</div><div class="weekday">Cum</div><div class="weekday">Cmt</div><div class="weekday">Paz</div>
+        </div>
+        <div id="calendarGrid" class="grid" role="grid"></div>
+      </section>
+
+      <section class="card" aria-label="Gün notu">
+        <h2 id="selectedDateLabel" class="note-title">Seçili Gün</h2>
+        <textarea id="noteInput" placeholder="Bu gün için not veya hatırlatıcı yaz..."></textarea>
+        <div class="actions">
+          <button id="saveNoteBtn" type="button" class="primary">Kaydet</button>
+          <button id="clearNoteBtn" type="button">Sil</button>
+          <span id="calStatus" class="status right" role="status"></span>
+        </div>
+      </section>
+    </section>
+
+    <section id="panel-settings" class="panel" role="tabpanel" hidden>
+      <section class="card" aria-label="Kullanıcı ve uygulama ayarları">
+        <div class="toolbar"><h2>Kullanıcı ve Uygulama Ayarları</h2></div>
+        <form id="settingsForm">
+          <div class="field">
+            <label for="username">Kullanıcı Adı</label>
+            <input id="username" name="username" type="text" placeholder="Örn. Ahmet Yılmaz" />
+          </div>
+          <div class="field">
+            <label for="city">Şehir</label>
+            <input id="city" name="city" type="text" placeholder="Örn. Bursa" required />
+          </div>
+          <div class="field">
+            <label for="theme">Tema</label>
+            <select id="theme" name="theme">
+              <option value="system">Sistem</option>
+              <option value="light">Açık</option>
+              <option value="dark">Koyu</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">Kaydet</button>
+            <button type="button" id="resetSettingsBtn">Sıfırla</button>
+          </div>
+        </form>
+        <div id="settingsStatus" class="status" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module">
+    import { refreshDashboardModules, getConfiguredCity } from './js/modules-feed.js';
+
+    const SETTINGS_KEY = 'app_user_settings_v1';
+    const NOTES_KEY = 'app_calendar_notes_v1';
+    const DEFAULT_SETTINGS = { username: '', city: 'Bursa', theme: 'system' };
+
+    const prefs = () => window.Capacitor?.Plugins?.Preferences || null;
+    async function storageGet(key) { const p = prefs(); return p ? (await p.get({ key })).value : localStorage.getItem(key); }
+    async function storageSet(key, value) { const p = prefs(); return p ? p.set({ key, value }) : localStorage.setItem(key, value); }
+    async function storageRemove(key) { const p = prefs(); return p ? p.remove({ key }) : localStorage.removeItem(key); }
+
+    const tabButtons = [...document.querySelectorAll('.tab-btn')];
+    const panels = {
+      overview: document.getElementById('panel-overview'),
+      calendar: document.getElementById('panel-calendar'),
+      settings: document.getElementById('panel-settings')
+    };
+    function activateTab(tabName) {
+      tabButtons.forEach((btn) => btn.setAttribute('aria-selected', String(btn.dataset.tab === tabName)));
+      Object.entries(panels).forEach(([key, el]) => { el.hidden = key !== tabName; });
+    }
+    tabButtons.forEach((btn) => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+
+    const greetingText = document.getElementById('greetingText');
+    const settingsForm = document.getElementById('settingsForm');
+    const usernameInput = document.getElementById('username');
+    const cityInput = document.getElementById('city');
+    const themeSelect = document.getElementById('theme');
+    const settingsStatus = document.getElementById('settingsStatus');
+
+    function applyTheme(theme) {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', theme === 'system' ? (prefersDark ? 'dark' : 'light') : theme);
+    }
+    function updateGreeting(s) {
+      const city = s.city || 'Bursa';
+      greetingText.textContent = s.username ? `Merhaba ${s.username} · ${city}` : `Şehir: ${city}`;
+    }
+    function fillSettingsForm(s) {
+      usernameInput.value = s.username || '';
+      cityInput.value = s.city || 'Bursa';
+      themeSelect.value = s.theme || 'system';
+      applyTheme(themeSelect.value);
+      updateGreeting(s);
+    }
+    async function loadSettings() {
+      try {
+        const raw = await storageGet(SETTINGS_KEY);
+        const merged = { ...DEFAULT_SETTINGS, ...(raw ? JSON.parse(raw) : {}) };
+        fillSettingsForm(merged);
+        window.dispatchEvent(new CustomEvent('settings:loaded', { detail: merged }));
+        return merged;
+      } catch {
+        fillSettingsForm(DEFAULT_SETTINGS);
+        return DEFAULT_SETTINGS;
+      }
+    }
+    settingsForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const s = { username: usernameInput.value.trim(), city: cityInput.value.trim() || 'Bursa', theme: themeSelect.value };
+      await storageSet(SETTINGS_KEY, JSON.stringify(s));
+      fillSettingsForm(s);
+      settingsStatus.textContent = 'Ayarlar kaydedildi.';
+      window.dispatchEvent(new CustomEvent('settings:updated', { detail: s }));
+      await runOverviewRefresh();
+    });
+    document.getElementById('resetSettingsBtn').addEventListener('click', async () => {
+      await storageRemove(SETTINGS_KEY);
+      fillSettingsForm(DEFAULT_SETTINGS);
+      settingsStatus.textContent = 'Varsayılana döndürüldü.';
+      window.dispatchEvent(new CustomEvent('settings:updated', { detail: DEFAULT_SETTINGS }));
+      await runOverviewRefresh();
+    });
+    themeSelect.addEventListener('change', () => applyTheme(themeSelect.value));
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (themeSelect.value === 'system') applyTheme('system');
+    });
+
+    const refreshBtn = document.getElementById('refreshBtn');
+    const overviewTargets = { weather: document.getElementById('weatherBox'), fx: document.getElementById('fxBox') };
+    async function runOverviewRefresh() {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'Yenileniyor...';
+      try { await refreshDashboardModules(overviewTargets); } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Yenile';
+      }
+    }
+    refreshBtn.addEventListener('click', runOverviewRefresh);
+
+    const monthTitleEl = document.getElementById('monthTitle');
+    const gridEl = document.getElementById('calendarGrid');
+    const selectedDateLabelEl = document.getElementById('selectedDateLabel');
+    const noteInputEl = document.getElementById('noteInput');
+    const calStatusEl = document.getElementById('calStatus');
+    const now = new Date();
+    let viewYear = now.getFullYear(), viewMonth = now.getMonth(), selectedKey = toDateKey(now), notes = {};
+
+    function toDateKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function renderNoteEditor() {
+      selectedDateLabelEl.textContent = `Seçili Gün: ${selectedKey}`;
+      noteInputEl.value = notes[selectedKey] || '';
+    }
+    function createDayButton(dayNum, key, isMuted, isToday, isSelected) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day';
+      if (isMuted) btn.classList.add('muted');
+      if (isToday) btn.classList.add('today');
+      if (isSelected) btn.classList.add('selected');
+      const span = document.createElement('span');
+      span.textContent = String(dayNum);
+      btn.appendChild(span);
+      if (notes[key]) {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.setAttribute('aria-hidden', 'true');
+        btn.appendChild(dot);
+      }
+      btn.addEventListener('click', () => {
+        selectedKey = key;
+        const [y, m] = key.split('-').map(Number);
+        viewYear = y; viewMonth = m - 1;
+        renderCalendar(); renderNoteEditor(); calStatusEl.textContent = '';
+      });
+      return btn;
+    }
+    function renderCalendar() {
+      const firstOfMonth = new Date(viewYear, viewMonth, 1);
+      const startWeekday = (firstOfMonth.getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+      const todayKey = toDateKey(new Date());
+      monthTitleEl.textContent = firstOfMonth.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
+      gridEl.innerHTML = '';
+      for (let i = startWeekday - 1; i >= 0; i--) {
+        const dayNum = prevMonthDays - i;
+        gridEl.appendChild(createDayButton(dayNum, toDateKey(new Date(viewYear, viewMonth - 1, dayNum)), true, false, false));
+      }
+      for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+        const key = toDateKey(new Date(viewYear, viewMonth, dayNum));
+        gridEl.appendChild(createDayButton(dayNum, key, false, key === todayKey, key === selectedKey));
+      }
+      const remaining = 42 - gridEl.children.length;
+      for (let dayNum = 1; dayNum <= remaining; dayNum++) {
+        gridEl.appendChild(createDayButton(dayNum, toDateKey(new Date(viewYear, viewMonth + 1, dayNum)), true, false, false));
+      }
+    }
+    document.getElementById('prevBtn').addEventListener('click', () => { viewMonth = (viewMonth + 11) % 12; if (viewMonth === 11) viewYear--; renderCalendar(); });
+    document.getElementById('nextBtn').addEventListener('click', () => { viewMonth = (viewMonth + 1) % 12; if (viewMonth === 0) viewYear++; renderCalendar(); });
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      const d = new Date(); viewYear = d.getFullYear(); viewMonth = d.getMonth(); selectedKey = toDateKey(d);
+      renderCalendar(); renderNoteEditor(); calStatusEl.textContent = '';
+    });
+    document.getElementById('saveNoteBtn').addEventListener('click', async () => {
+      const text = noteInputEl.value.trim();
+      if (text) notes[selectedKey] = text; else delete notes[selectedKey];
+      await storageSet(NOTES_KEY, JSON.stringify(notes));
+      renderCalendar(); calStatusEl.textContent = 'Kaydedildi.';
+    });
+    document.getElementById('clearNoteBtn').addEventListener('click', async () => {
+      delete notes[selectedKey]; noteInputEl.value = '';
+      await storageSet(NOTES_KEY, JSON.stringify(notes));
+      renderCalendar(); calStatusEl.textContent = 'Silindi.';
+    });
+
+    (async function init() {
+      const rawNotes = await storageGet(NOTES_KEY);
+      notes = rawNotes ? JSON.parse(rawNotes) : {};
+      await loadSettings();
+      await getConfiguredCity();
+      renderCalendar();
+      renderNoteEditor();
+      await runOverviewRefresh();
+    })();
+  </script>
+</body>
+</html>

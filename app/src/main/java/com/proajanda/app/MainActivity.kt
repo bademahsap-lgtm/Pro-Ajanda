@@ -118,6 +118,8 @@ fun ProAjandaApp() {
     var showSecurity by remember { mutableStateOf(true) }
     var showReminder by remember { mutableStateOf(false) }
     var showBackup by remember { mutableStateOf(false) }
+    fun persist() = saveRecords(context, records.toList())
+
     val documentPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             try { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (_: Exception) { }
@@ -130,8 +132,6 @@ fun ProAjandaApp() {
             Toast.makeText(context, "Belge arşive eklendi", Toast.LENGTH_SHORT).show()
         }
     }
-
-    fun persist() = saveRecords(context, records.toList())
 
     MaterialTheme(colorScheme = lightColorScheme(primary = Teal, secondary = Navy, background = Bg, surface = Color.White)) {
         Scaffold(
